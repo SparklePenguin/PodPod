@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // 플랫폼 감지
+      function detectPlatform() {
+        const userAgent = navigator.userAgent.toLowerCase();
+        if (/android/.test(userAgent)) {
+          return 'android';
+        } else if (/iphone|ipad|ipod/.test(userAgent)) {
+          return 'ios';
+        }
+        return 'unknown';
+      }
+
+      // URL 파라미터에서 ID 가져오기
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('id');
+      const platform = detectPlatform();
+
+      // 플랫폼별 스토어 링크 설정
+      let storeLink;
+      if (platform === 'android') {
+        storeLink = "https://play.google.com/store/apps/details?id=com.yourcompany.podpod";
+      } else if (platform === 'ios') {
+        storeLink = "https://apps.apple.com/app/podpod/id1234567890"; // 실제 앱 ID로 변경 필요
+      } else {
+        storeLink = "https://play.google.com/store/apps/details?id=com.yourcompany.podpod";
+      }
+
+      // 앱 열기 시도
+      function tryOpenApp() {
+        const appLink = code ? `podpod://invite?id=${code}` : 'podpod://';
+        
+        // 앱 열기 시도
+        window.location = appLink;
+        
+        // 앱이 열리지 않으면 스토어로 이동
+        setTimeout(() => {
+          window.location = storeLink;
+        }, 1500);
+      }
+
+      // 페이지 로드 시 앱 열기 시도
+      tryOpenApp();
+    </script>
+  </head>
+  <body>
+    <p>앱으로 이동 중...</p>
+  </body>
+</html>
